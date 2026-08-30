@@ -13,6 +13,17 @@ Plain `index.html`, no build step. Hosted on Cloudflare Pages.
 npx wrangler pages deploy . --project-name=posivibes --branch main
 ```
 
+## DNS
+
+Two proxied CNAME records on the `posivibes.global` zone point the site at Pages:
+
+| Type  | Name  | Target                 |
+|-------|-------|------------------------|
+| CNAME | `www` | `posivibes.pages.dev`  |
+| CNAME | `@`   | `posivibes.pages.dev`  |
+
 ## Email
 
-Inbound email to `*@posivibes.global` is forwarded to Gmail via Cloudflare Email Routing (catch-all).
+Inbound email to `*@posivibes.global` is forwarded to `finn6lee.ai@gmail.com`
+via Cloudflare Email Routing (catch-all rule). MX / SPF / DKIM records are
+managed by Email Routing.
